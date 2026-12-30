@@ -1,94 +1,113 @@
-# TIC 247007341 · tracing a 7.787710-day eclipse signal
+# TIC 247007341, an eclipsing binary candidate with a 7.787710-day period
 
-A shallow dip in the TESS light curve of **TIC 247007337** led to a much deeper signal at the position of **TIC 247007341**. Two observations point to the same source. In five TESS sectors the flux deficit is displaced towards 341, and ground-based ZTF photometry resolves a dip on 341 at the predicted times.
+A search for planetary transits turned up a shallow dip in the TESS light curve of TIC 247007337. The dip was much deeper in sector 71 than in sector 70. In both sectors, and in three earlier ones, the largest drop in light came from the direction of **TIC 247007341**, a star about 51 arcseconds away.
 
-This repository documents a **candidate eclipsing binary** and an independent measurement of its eclipse times. [Kostov et al. (2025), Table 2](https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/279/50&TIC=247007341) already lists this star among the targets flagged for eclipse-like features without a validated classification or period in that table. This exploratory analysis has not been peer reviewed and makes no claim of discovery priority.
+In an aperture centered on TIC 247007341, the dip is much deeper and repeats every 7.787710 days. A shallower dip follows about 71.3 hours later. ZTF resolves the two stars and recorded TIC 247007341 below its usual brightness on six dates at the predicted eclipse times.
 
-| Quantity | Estimate |
+[Kostov et al. (2025)](https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/279/50&TIC=247007341) listed this star in Table 2 among their unvetted candidates, without a period or confirmed classification. The timing measurements here come from an independent analysis of the TESS pixels. This exploratory analysis has not been peer reviewed and makes no claim of discovery priority.
+
+![Folded ZTF and TESS light curves with close-ups of the primary and secondary eclipses](figures/TIC247007341-phase.png)
+
+| TIC 247007341 | Observed and fitted values |
 |---|---|
-| Source | TIC 247007341 · Gaia DR3/DR4 87721378421788288 · 2MASS J02274447+2114537 |
+| Gaia DR3 and DR4 | 87721378421788288 |
+| 2MASS | J02274447+2114537 |
 | J2000 position | 02 27 44.478, +21 14 53.68 |
-| Primary ephemeris, barycentric | BJD (TDB) = 2459482.791386 + 7.787709735 × E |
-| Primary ephemeris, heliocentric | HJD (UTC) = 2459482.790601 + 7.787710045 × E |
-| Period sensitivity | About 0.34 s from resampling 13 primary events. Up to 0.68 s when dropping a season |
-| Primary duration | 3.06 h median |
-| Secondary | Phase ≈ 0.382, about 71.3 hours after primary |
-| ZTF g magnitude | 15.07 outside eclipse, about 15.18 at minimum based on two points |
+| Primary minimum, barycentric | BJD (TDB) = 2459482.791386 + 7.787709735 × E |
+| Primary minimum, heliocentric | HJD (UTC) = 2459482.790601 + 7.787710045 × E |
+| Median primary duration | 3.06 h |
+| Secondary eclipse | Phase ≈ 0.382 |
+| ZTF g magnitude | 15.07 outside eclipse, about 15.18 at minimum based on two measurements |
 
-E is an integer cycle count. The two expressions use different reference frames and time scales for the same events. The digits support numerical reproduction. Use the uncertainty estimates when predicting minima. Only **TESS observations from 2019, 2021 and 2023** enter the fit. The TESS primary timing baseline is 1,456 days.
+Both ephemerides use the same 13 primary minima observed by TESS in 2019, 2021 and 2023. The first and last were 1,456 days apart. The two fits express the times in different reference frames and time scales. E counts whole cycles from the fitted midpoint of an eclipse in sector 43.
 
-![Phase-folded ZTF and TESS data with enlarged primary and secondary minima](figures/TIC247007341-phase.png)
+The extra digits are included for reproducibility. Resampling individual eclipses gives a period uncertainty of about 0.34 s. Omitting a whole observing season shifts the period by up to 0.68 s.
 
-## Where the light disappeared
+## Locating the source
 
-The archive product is a postage stamp centred on TIC 247007337. The public [input manifest](inputs/products.csv) therefore contains **337** in all five TESS filenames. The aperture extracted here for **341** uses pixels with centres less than one pixel from its projected Gaia position. Both stars contribute light to nearby pixels.
+All five [TESS target pixel files](inputs/products.csv) carry the ID of TIC 247007337, the star at the center of the field. The two stars contribute light to some of the same pixels. A separate aperture for TIC 247007341 includes pixels whose centers lie less than one pixel from its projected Gaia position.
 
-In [13 events](results/pixel-events.csv) the largest pixel deficit was closer to 341 than to 337, with and without pointing terms. Sector-averaged [difference centroids](results/pixel-localization.csv) were 0.4–4.7 arcsec from 341 and 43.7–47.7 arcsec from 337. These are descriptive signed moments near the peak. A finite mask and the pixel response can bias them.
+The change in depth depends on the aperture. Between sectors 70 and 71, the mean light loss in the original SPOC aperture for TIC 247007337 rose from 1.95 to 10.30 electrons per second. Over the same interval, the loss around TIC 247007341 fell slightly, from 22.0 to 18.6 electrons per second.
 
-In sectors 70 and 71 the mean deficit around 341 changed from 22.0 to 18.6 electrons per second, while the deficit inside the SPOC aperture of 337 changed from 1.95 to 10.30. This aperture dependence explains the changing depth in the original target.
+In [all 13 primary eclipses](results/pixel-events.csv), the pixel that lost the most light was closer to TIC 247007341. Correcting for spacecraft pointing made no difference to that result. The [centroids of the sector-averaged difference images](results/pixel-localization.csv) fell 0.4 to 4.7 arcsec from TIC 247007341 and 43.7 to 47.7 arcsec from TIC 247007337. These estimates use signed first moments near the peak of each difference image. The mask size and pixel response can bias the positions.
 
-![Sector 42, ZTF multiband measurements and offsets in five TESS sectors](figures/TIC247007341-source.png)
+![Sector 42 images, ZTF photometry and centroid offsets in five TESS sectors](figures/TIC247007341-source.png)
 
-The independent [ZTF comparison](results/ztf-primary.csv) uses 1,485 unflagged PSF measurements at 341, subtracting each object's median measured more than two hours from both eclipses. All eight measurements within 51 minutes of primary minimum were fainter, on six dates from 2018 to 2024. Their median flux loss was 9.51%. Relative TESS losses are diluted and depend on aperture. The shallow secondary is supported primarily by TESS.
+The [ZTF comparison](results/ztf-primary.csv) uses 1,485 unflagged PSF measurements of TIC 247007341. Each ZTF object ID has its own baseline, the median magnitude measured more than two hours from both predicted eclipses.
 
-## Could a different period explain the dips?
+Between 2018 and 2024, eight measurements fell within 51 minutes of a predicted primary minimum. All eight were fainter than baseline, with a median flux loss of 9.51%. Blended light dilutes the TESS depths by different amounts in each aperture. Most of the evidence for the secondary eclipse comes from TESS.
 
-The [window measurements](results/alias-events.csv) compare the median loss of light across events. Each event depth is the mean over a 102-minute window in the TESS aperture on 341, relative to a local linear baseline. Only windows with enough data in the centre and on both sides are counted.
+## Testing the period
 
-| Phase | Sampled windows | Median flux loss |
+A period of 3.893855 d would place a second pair of dips at phases 0.500 and 0.882. The table compares [102-minute windows](results/alias-events.csv) at all four phases. Each depth is the mean flux loss in the aperture on TIC 247007341 relative to a local linear baseline. The calculation requires enough measurements in the center and on both sides of each window.
+
+| Phase | Windows | Median flux loss |
 |---|---:|---:|
-| 0.000 · primary | 13 | 5.813% |
-| 0.382 · secondary | 14 | 0.686% |
-| 0.500 · half-cycle control | 13 | 0.036% |
-| 0.882 · half-cycle control | 13 | 0.002% |
+| 0.000 (primary) | 13 | 5.813% |
+| 0.382 (secondary) | 14 | 0.686% |
+| 0.500 (half a cycle after primary) | 13 | 0.036% |
+| 0.882 (half a cycle after secondary) | 13 | 0.002% |
 
-A **3.893855 d** period predicts a repeat at each control phase. Neither control shows comparable dimming. With **15.575420 d**, the deep and shallow dips would each repeat twice per orbit. Both appear on even and odd cycles of the shorter clock. In the [four sectors with both primary parities](results/parity.csv), odd primaries are 0.021–0.436 percentage points shallower. Each sector has only two or three primaries. The data favour **7.787710 d** as the repeating pattern, with limited power to rule out alternating depths.
+Neither control phase shows a comparable dip. A period of 15.575420 d would require two deep and two shallow dips per orbit. Both dips appear on even and odd cycles of 7.787710 d.
 
-For the [secondary check](results/eclipse-secondary.csv), the phase was estimated from four sectors and applied to the omitted sector, cycling through all five. The primary ephemeris was fixed using the full dataset. All 14 sampled windows showed a deficit. Within each sector, the largest mean deficit was on the same pixel for both eclipses. This supports an eclipsing binary interpretation. Unresolved blending remains possible, and the masses have not been measured.
+In the [four sectors with both odd and even primary eclipses](results/parity.csv), odd primaries were 0.021 to 0.436 percentage points shallower. The data favor a period of 7.787710 d, although two or three primary eclipses per sector are too few to rule out alternating depths.
 
-## Does the period change?
+For each sector, the [secondary eclipse check](results/eclipse-secondary.csv) used the other four sectors to predict when the shallower dip should occur. All five tests used the same primary ephemeris fitted to the full TESS sample. All 14 windows showed a dip. In each sector, the same pixel lost the most light on average during both eclipses. This supports the eclipsing binary interpretation. An unresolved blend remains possible, and the stellar masses have not been measured.
 
-![Observed minus calculated TESS midpoints, quadratic fit, control phases and cycle parity](figures/timing.png)
+## Eclipse timing
 
-The [observed minus calculated times](results/oc.csv) scatter by **1.17 min RMS** about a straight line in BJD (TDB). Adding a quadratic term reduces this to 1.11 min. The [quadratic fit](results/clock.json) gives −6.68 × 10⁻⁸ d per cycle² with a formal 95% interval of [−2.01 × 10⁻⁷, +6.77 × 10⁻⁸]. Its sign changes when sector 18 is omitted. The quadratic model has a slightly higher BIC (ΔBIC = +1.06). Three observing seasons give no convincing evidence of a period change and cannot settle whether there is a third body.
+![Observed minus calculated TESS eclipse times, quadratic fit and comparisons at four phases](figures/timing.png)
 
-### How precise is the period?
+The [observed minus calculated times](results/oc.csv) scatter by 1.17 min RMS around the linear fit in BJD (TDB). A [quadratic fit](results/clock.json) reduces the scatter to 1.11 min, but the quadratic coefficient changes sign when sector 18 is omitted.
 
-The [HJD fit and resampling results](results/period.json) use the 13 primary timings with equal weights and fixed cycle assignments.
+With all five sectors, the coefficient is −6.68 × 10⁻⁸ d per cycle². Its formal 95% interval runs from −2.01 × 10⁻⁷ to +6.77 × 10⁻⁸. The quadratic model has a slightly higher BIC (ΔBIC = +1.06). These three seasons show no convincing evidence of a period change. The timings alone cannot establish or rule out a third body.
 
-| Check | Result |
+The [HJD fit and bootstrap](results/period.json) give all 13 minima equal weight and keep their cycle numbers fixed. The ranges below cover the 16th to 84th percentiles of the resampled periods.
+
+| Method | Result |
 |---|---|
-| Least-squares standard error | 0.30 s |
-| 50,000 event bootstrap draws, 16th–84th percentiles | 7.78770591–7.78771384 d, half-width 0.34 s |
-| 3,060 ordered sector resamples spanning multiple seasons, same percentiles | 7.78770473–7.78771392 d |
-| [Drop one season at a time](results/period-seasons.csv) | Largest shift 0.68 s |
+| Least squares | Standard error of 0.30 s |
+| 50,000 bootstrap samples of individual eclipses | 7.78770591 to 7.78771384 d, half-width 0.34 s |
+| 3,060 ordered resamples of whole sectors spanning multiple seasons | 7.78770473 to 7.78771392 d |
+| [One season omitted at a time](results/period-seasons.csv) | Largest shift of 0.68 s |
 
-These estimates describe sensitivity to sampling. Correlated errors, eclipse shape and cycle-count ambiguity can affect predictions beyond the TESS baseline.
+These checks measure sensitivity to sampling. Correlated errors, eclipse shape and uncertainty in the cycle count can also affect predictions outside the TESS interval.
 
-## How far back can we check the predictions?
+## Ground observations back to 2006
 
-The predicted primary window extends 51 minutes to either side of minimum. In the Catalina and ASAS-SN archives, **30 of 31 exposures** in that window were fainter than their local baseline. Grouping exposures by date gives **11 of 12** fainter medians. The earliest and latest core visits are **2006 August 29 and 2025 September 20**. That gives about 19 years of checks, with no additional mid-eclipse times used in the fit.
+Of the [474 Catalina and 3,352 ASAS-SN measurements](external/archival/) that passed the quality cuts, 31 fell within 51 minutes of a predicted primary minimum. The earliest was on August 29, 2006, and the latest on September 20, 2025.
 
-![Catalina and ASAS-SN measurements around the predicted primary](external/archival/archival.png)
+The star was fainter than its local baseline in 30 of those 31 exposures. The median brightness was also below baseline on 11 of the 12 dates. These visits check the TESS predictions over roughly 19 years. They cover only parts of the eclipses, so none supplied an additional midpoint for the period fit. Light from nearby stars can also affect the measured depths.
 
-| Archive | What the data show |
-|---|---|
-| [Catalina and ASAS-SN](external/archival/) | 474 and 3,352 measurements retained respectively. Partial coverage and possible blends limit timing and depth estimates. |
-| [Gaia DR3 and DR4](external/gaia/) | Neither release has a row for this source in `vari_eclipsing_binary`. DR4 reports SOLARLIKE and 7.23858068 d in the rotation table, based on one valid segment. The closest of 68 G observations was 6.41 h from primary centre. The physical relation between the two periods is unknown. |
-| [Pan-STARRS1 DR2](external/ps1/) | 62 detections in 2010–2014. None within two hours of either predicted minimum. Two further images near secondary had no valid pixels at the source. |
-| [ATLAS](external/archival/) | No match in the DR1 variable-star table within 300 arcsec. No forced photometry was used. |
+![Catalina and ASAS-SN measurements around the predicted primary eclipse](external/archival/archival.png)
 
-A [VSX cone search via VizieR](https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B/vsx&-c=36.93532561%20%2B21.24824407&-c.rs=600&-out.add=_r&-sort=_r&-out=OID,Name,RAJ2000,DEJ2000) on 2026 December 30 within 10 arcmin of the J2000 position returned two other objects, [Gaia DR3 87716666842082560](https://vsx.aavso.org/index.php?view=detail.top&oid=2812506) at 263.7 arcsec and [ZTF J022814.85+211707.2](https://vsx.aavso.org/index.php?view=detail.top&oid=2202393) at 445.1 arcsec. This and the Gaia queries are limited catalogue checks. An earlier period measurement may still exist.
+## Other catalog checks
 
-## How to reproduce the measurements
+Neither [Gaia DR3 nor DR4](external/gaia/) lists this star in `vari_eclipsing_binary`. DR4 classifies it as `SOLARLIKE` and reports a rotation period of 7.23858068 d from one valid segment. Its relation to the eclipse period is unclear. Even the closest of 68 Gaia G observations was 6.41 hours from a predicted primary minimum.
 
-This repository starts at the **follow-up** of one signal. In an earlier search of 508 cool dwarfs, none of 55 predictions passed a check using separate sectors. The initial 7.78840064 d estimate for TIC 247007337 from sectors 70 and 71 caught only one of five expected dips in sectors 42 and 43. A post hoc fit to all four sectors gave 7.78778832 d. This placed all three dips in sector 18 within the expected windows. Sector 18 was already available. These selection steps are exploratory and the original survey is outside the scope of this repository.
+None of the 62 [Pan-STARRS1 DR2 detections](external/ps1/) from 2010 to 2014 fell within two hours of either predicted minimum. Two other images near secondary eclipse had no valid pixels at the source.
 
-1. [Localize](src/locate247.py) each deficit on the two-minute pixel stamps, starting at BTJD 2856.600585 with period 7.78778832 d. Fit a box and a linear background to each pixel with and without pointing terms. Use the proper-motion-corrected Gaia positions for the two apertures.
-2. [Fit the events](src/eclipse247.py) using linear baselines 1.9–5 h either side of each predicted minimum. Fit a symmetric trapezoid to each primary and search for the secondary with a two-hour box at fixed period. [Repeat the secondary search](src/secondary247.py) with each sector omitted.
-3. [Correct the timestamps](src/ephemeris.py) for the source direction and fit the [primary times](results/period-events.csv). The zero of E is the fitted midpoint of a sector 43 eclipse. The [ZTF comparison](src/plots.py) and other ground-based checks use HJD (UTC) 2459482.7906 + 7.787710 × E. The [timing and alias checks](src/timing.py) use TESS alone.
+The [ATLAS DR1 variable star table](external/archival/) has no match within 300 arcsec. The analysis does not include ATLAS forced photometry.
 
-Tested with Python 3.10. Run from the repository root in a clean environment.
+A [VSX search through VizieR](https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B/vsx&-c=36.93532561%20%2B21.24824407&-c.rs=600&-out.add=_r&-sort=_r&-out=OID,Name,RAJ2000,DEJ2000) on December 30, 2026, returned two other stars within 10 arcmin of the J2000 position, [Gaia DR3 87716666842082560](https://vsx.aavso.org/index.php?view=detail.top&oid=2812506) at 263.7 arcsec and [ZTF J022814.85+211707.2](https://vsx.aavso.org/index.php?view=detail.top&oid=2202393) at 445.1 arcsec. These catalog checks could still miss an earlier period measurement.
+
+## Reproducing the analysis
+
+### Starting period
+
+The original transit search covered 508 cool dwarfs. None of 55 predictions passed a check against separate TESS sectors. For TIC 247007337, the period from sectors 70 and 71 (7.78840064 d) matched just one of five expected dips in sectors 42 and 43.
+
+Refitting all four sectors after that check gave 7.78778832 d. All three dips in sector 18 then fell inside the predicted windows. Sector 18 was already available, so this was an exploratory check. The code here starts with the four-sector estimate and covers the follow-up of this signal. It does not repeat the original survey.
+
+### From pixels to eclipse times
+
+1. [Locate the dips](src/locate247.py) in the two-minute TESS images using BTJD 2856.600585 and a period of 7.78778832 d. Fit a box and a linear background to each pixel with and without pointing corrections. Correct the Gaia positions for proper motion to place the two apertures.
+2. [Fit each primary eclipse](src/eclipse247.py) with a symmetric trapezoid. Use the data 1.9 to 5 h on either side of each predicted minimum to fit a linear baseline. Search for the secondary with a two-hour box at the period fitted to the primary minima, then [repeat the search](src/secondary247.py) with each sector omitted in turn.
+3. [Correct the timestamps](src/ephemeris.py) for the direction of TIC 247007341 and fit the [primary minima](results/period-events.csv). The [ZTF comparison](src/plots.py) and the other ground observations use HJD (UTC) 2459482.7906 + 7.787710 × E. Only TESS data enter the [timing and alias checks](src/timing.py).
+
+### Running the code
+
+The analysis was tested with Python 3.10. Run these commands from the repository root. The last command checks the published results offline.
 
 ```bash
 python -m venv .venv
@@ -97,15 +116,17 @@ python -m pip install -r requirements.txt
 python src/verify.py
 ```
 
-The last command checks the published results offline. Run `python src/ephemeris.py` to rerun the timing fit and bootstrap directly from [the 13 measured minima](results/eclipse-timings.csv).
+To rerun just the timing fit and bootstrap, use `python src/ephemeris.py`. It reads [the 13 measured minima](results/eclipse-timings.csv).
 
-For the full TESS and ZTF analysis, run the following command. It downloads about 223 MB into `.cache/`, checks the file sizes and SHA-256 digests, rebuilds the main tables and figures, then runs the consistency checks.
+This command rebuilds the main tables and figures from TESS and ZTF observations.
 
 ```bash
 python src/reproduce.py --fetch
 ```
 
-Omit `--fetch` for a cached run. The ZTF query specifies DR24. IRSA serves a limited number of releases and the response format may change. The script stops if a file differs from the [manifest](inputs/products.csv). The [Gaia](external/gaia/), [Pan-STARRS1](external/ps1/) and [Catalina, ASAS-SN and ATLAS](external/archival/) checks have separate download instructions.
+The first run downloads about 223 MB to `.cache/`. The script stops if any file's size or SHA-256 digest differs from the [manifest](inputs/products.csv). After rebuilding the tables and figures, it runs the same consistency checks. For later runs with cached files, use `python src/reproduce.py`.
+
+The ZTF query requests DR24. IRSA keeps a limited number of releases available, and the response format can change. Each of the other checks has its own download instructions in [Gaia](external/gaia/), [Pan-STARRS1](external/ps1/) and [Catalina, ASAS-SN and ATLAS](external/archival/).
 
 ## Data and references
 

@@ -1,0 +1,23 @@
+{
+  "oid": 555115400002764,
+  "clean_g": 475,
+  "baseline_n": 454,
+  "baseline_med_g": 15.07098385,
+  "baseline_mad_scaled": 0.014501162340001289,
+  "min_light_n": 2,
+  "min_light_mean_g": 15.1838627,
+  "min_light_g": [
+    15.1760788,
+    15.1916466
+  ],
+  "min_light_err_g": [
+    0.0119671058,
+    0.0119820591
+  ],
+  "core_phase_max_hours": 0.3,
+  "depth_g": 0.11287885000000131,
+  "ztf_core_n": 8,
+  "ztf_total": 1485,
+  "ztf_nights": 6,
+  "ztf_median_drop_pct": 9.51396029164891
+}

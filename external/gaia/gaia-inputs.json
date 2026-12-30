@@ -1,0 +1,125 @@
+{
+  "gaiadr3_gaia_source.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_variable_flag FROM gaiadr3.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',36.93532561,21.24824407,0.0014))"
+    },
+    "rows": 1,
+    "sha256": "b98bf5757077afd1ddca15ca042a10655a5e67e07f531905d1bf76b398ae9013"
+  },
+  "gaiadr3_vari_eclipsing_binary.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,frequency,frequency_error FROM gaiadr3.vari_eclipsing_binary WHERE source_id=87721378421788288"
+    },
+    "rows": 0,
+    "sha256": "65f4ba45da00207955382f405b2315230be6007ca5b03805965134751372a084"
+  },
+  "gaiadr3_vari_classifier_result.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,classifier_name,best_class_name FROM gaiadr3.vari_classifier_result WHERE source_id=87721378421788288"
+    },
+    "rows": 0,
+    "sha256": "e7b8bf61101b64e96b36df942d00610c6b01f13ee0f7dfeb7970a1b34c959fb5"
+  },
+  "gaiadr3_vari_rotation_modulation.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,best_rotation_period,best_rotation_period_error FROM gaiadr3.vari_rotation_modulation WHERE source_id=87721378421788288"
+    },
+    "rows": 0,
+    "sha256": "90b1a60b7a093c265011889c3e8cce8c71ca793737812731e8636effb3386286"
+  },
+  "gaiadr3_flags.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,has_epoch_photometry FROM gaiadr3.gaia_source WHERE source_id=87721378421788288"
+    },
+    "rows": 1,
+    "sha256": "b53b8cfc408a9bd1c42bcc9a27c59f522fb4160795db5fe58b443614a8d50275"
+  },
+  "gaiadr4_gaia_source.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,ra,dec,phot_g_mean_mag,phot_variable_flag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',36.93532561,21.24824407,0.0014))"
+    },
+    "rows": 1,
+    "sha256": "549420835e83ff9ca0c929fab67b0f352fe502217a6a61a05626d97b412deec8"
+  },
+  "gaiadr4_vari_eclipsing_binary.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,frequency,frequency_error FROM gaiadr4.vari_eclipsing_binary WHERE source_id=87721378421788288"
+    },
+    "rows": 0,
+    "sha256": "65f4ba45da00207955382f405b2315230be6007ca5b03805965134751372a084"
+  },
+  "gaiadr4_vari_classifier_result.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,classifier_name,classifier_best_class_name FROM gaiadr4.vari_classifier_result WHERE source_id=87721378421788288"
+    },
+    "rows": 1,
+    "sha256": "3732c1378cd129011fa55635d25f5543477efc3177da980c291b9e28031fc861"
+  },
+  "gaiadr4_vari_rotation_modulation.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,best_rotation_period,best_rotation_period_error,num_valid_segments FROM gaiadr4.vari_rotation_modulation WHERE source_id=87721378421788288"
+    },
+    "rows": 1,
+    "sha256": "a18b116048c5eb3fa27fc0ecd92aa3ccbfe13591b744b977c4442c0a9fd87f61"
+  },
+  "gaiadr4_flags.csv": {
+    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT source_id,has_epoch_photometry FROM gaiadr4.all_source_flags WHERE source_id=87721378421788288"
+    },
+    "rows": 1,
+    "sha256": "b7165d193770e495964ce5f13494cebd78c46f0fd5c9e1bbd31578b7f1cb341f"
+  },
+  "gaiadr4_epochs.csv": {
+    "endpoint": "https://gea.esac.esa.int/data-server/data",
+    "parameters": {
+      "RETRIEVAL_TYPE": "EPOCH_PHOTOMETRY",
+      "RELEASE": "Gaia DR4",
+      "ID": "87721378421788288",
+      "DATA_STRUCTURE": "DATAMODEL_STANDARD",
+      "FORMAT": "CSV",
+      "VALID_DATA": "FALSE"
+    },
+    "rows": 68,
+    "sha256": "055345af9759157547b7d778c530fae02b87211cee43b52ac4acb72bf190d596"
+  }
+}

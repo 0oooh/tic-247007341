@@ -1,0 +1,37 @@
+{
+  "n": 13,
+  "span_days": 1456.3013748438098,
+  "epoch_bjd_tdb": 2459482.791385542,
+  "period_days": 7.787709735364194,
+  "rms_linear_min": 1.171192968160948,
+  "rms_quadratic_min": 1.1054644601779606,
+  "quadratic_days_per_cycle2": -6.682845708637109e-08,
+  "quadratic_se": 6.039214970743657e-08,
+  "quadratic_95pct_interval": [
+    -2.013905522031935e-07,
+    6.773363803045134e-08
+  ],
+  "delta_bic_quadratic_minus_linear": 1.0632598789376857,
+  "sector_omissions": [
+    {
+      "omitted_sector": 18,
+      "q": 1.013481601112318e-06
+    },
+    {
+      "omitted_sector": 42,
+      "q": -8.764844442676493e-08
+    },
+    {
+      "omitted_sector": 43,
+      "q": -2.838879032430272e-08
+    },
+    {
+      "omitted_sector": 70,
+      "q": -3.693473785918932e-08
+    },
+    {
+      "omitted_sector": 71,
+      "q": -1.2231406878847367e-07
+    }
+  ]
+}

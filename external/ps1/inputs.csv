@@ -1,0 +1,4 @@
+file,url,sha256
+mean.csv,https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra=36.93532561&dec=21.24824407&radius=0.001,dd38565f480d3d8892298f005f28c3d0581375f5f2199a63e7a2bb2ed801b6e3
+detection.csv,https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/detection.csv?objID=133490369353158451,562656f81cb0401356eda210a247d534aea0d00e83d3871803b5966f713b39d9
+warps.csv,https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=36.93532561&dec=21.24824407&type=warp&format=csv,b6298a6f42eee8593a71fcad821e4441e7082990a7026741685d5747fbd2e18f

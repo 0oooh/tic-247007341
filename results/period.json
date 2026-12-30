@@ -1,0 +1,41 @@
+{
+  "reference_original_cycle": -48,
+  "observed_hjd_utc": 2459482.7908647796,
+  "hjd_utc_fit": {
+    "epoch": 2459482.7906008433,
+    "period_d": 7.787710045331743,
+    "se_epoch_d": 0.0002521768219427046,
+    "se_period_d": 3.441855951826659e-06,
+    "rms_min": 1.1724116372352114
+  },
+  "bjd_tdb_fit": {
+    "epoch": 2459482.791385542,
+    "period_d": 7.78770973536377,
+    "se_epoch_d": 0.00025191469958190933,
+    "se_period_d": 3.4382783533754617e-06,
+    "rms_min": 1.171192987147513
+  },
+  "bootstrap": {
+    "replicates": 50000,
+    "period_quantiles_16_50_84_d": [
+      7.787705913202708,
+      7.7877099523237305,
+      7.787713841946845
+    ],
+    "epoch_quantiles_16_50_84_hjd": [
+      2459482.790368684,
+      2459482.790631996,
+      2459482.7908789706
+    ],
+    "sector_draws_with_long_baseline": 3060,
+    "sector_period_quantiles_16_50_84_d": [
+      7.787704728691619,
+      7.787709752709294,
+      7.787713918405463
+    ]
+  },
+  "max_season_period_shift_s": 0.6762511581115405,
+  "max_season_epoch_shift_s": 31.87248855829239,
+  "median_width_h": 3.05878033446256,
+  "median_width_pct": 1.6365424477893171
+}

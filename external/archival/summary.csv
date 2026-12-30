@@ -1,0 +1,7 @@
+survey,event,first,last,kept,core_n,fainter,dates,dates_fainter,median_dmag,median_of_date_medians,outside_n,outside_scaled_mad
+Catalina unfiltered,primary,2005-09-24,2016-02-10,474,5,5,2,2,0.087426,0.078156,454,0.014635
+Catalina unfiltered,secondary,2005-09-24,2016-02-10,474,4,4,1,1,0.012011,0.012011,454,0.014635
+ASAS-SN g,primary,2017-09-22,2026-11-16,2604,23,22,9,8,0.096000,0.100100,2485,0.045961
+ASAS-SN g,secondary,2017-09-22,2026-11-16,2604,22,13,8,5,0.010000,0.021075,2485,0.045961
+ASAS-SN V,primary,2012-10-26,2018-11-29,748,3,3,1,1,0.116350,0.116350,717,0.046924
+ASAS-SN V,secondary,2012-10-26,2018-11-29,748,8,6,3,3,0.027150,0.034750,717,0.046924

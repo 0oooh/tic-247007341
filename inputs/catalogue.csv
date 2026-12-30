@@ -1,0 +1,3 @@
+file,url,sha256,rows_checked,tic247007341
+ttt-341.tsv,https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/279/50&TIC=247007341,6443a40b5d817bead72df112d6d9eb6e7734f224621d093f28f34b8748dcbfd6,1,1
+ttt-valid.tsv,"https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/279/50/table3,J/ApJS/279/50/table4&-out=TIC,RAJ2000,DEJ2000&-out.max=unlimited",3061993161ec8711c20e890300616ccfc9fe937842c5c09366fdc3cd0b92e6a8,10001,0

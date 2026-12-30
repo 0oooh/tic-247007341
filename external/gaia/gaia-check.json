@@ -1,0 +1,76 @@
+{
+  "gaiadr3": {
+    "source_id": "87721378421788288",
+    "ra_deg": 36.93534893787482,
+    "dec_deg": 21.24821646497818,
+    "offset_from_J2000_arcsec": 0.12650058021901922,
+    "variable_flag": "NOT_AVAILABLE",
+    "epoch_available": false,
+    "vari_eclipsing_binary": [],
+    "vari_classifier_result": [],
+    "vari_rotation_modulation": []
+  },
+  "gaiadr4": {
+    "source_id": "87721378421788288",
+    "ra_deg": 36.93535111155872,
+    "dec_deg": 21.248213883158513,
+    "offset_from_J2000_arcsec": 0.1383149949877014,
+    "variable_flag": "VARIABLE",
+    "epoch_available": true,
+    "vari_eclipsing_binary": [],
+    "vari_classifier_result": [
+      {
+        "classifier_name": "Ovr",
+        "classifier_best_class_name": "SOLARLIKE"
+      }
+    ],
+    "vari_rotation_modulation": [
+      {
+        "best_rotation_period": 7.238580681485057,
+        "best_rotation_period_error": 2.8636128e-05,
+        "num_valid_segments": 1
+      }
+    ]
+  },
+  "fold": {
+    "epoch_bjd_tdb": 2459482.791385542,
+    "period_days": 7.78770973536377,
+    "phase_secondary": 0.38163174320107,
+    "primary_duration_hours": 3.05878033446256,
+    "core_halfwidth_hours": 0.85,
+    "field_transits": 68,
+    "bands": {
+      "g": {
+        "n": 68,
+        "first_date_tdb": "2014-09-01 20:33:47.574",
+        "last_date_tdb": "2020-01-12 04:22:12.495",
+        "primary_nearest_h": 6.410846351968,
+        "secondary_nearest_h": 0.9517022499740304,
+        "primary_in_duration": 0,
+        "primary_in_core": 0,
+        "secondary_in_core": 0
+      },
+      "bp": {
+        "n": 53,
+        "first_date_tdb": "2014-09-01 22:20:51.737",
+        "last_date_tdb": "2020-01-12 04:22:41.882",
+        "primary_nearest_h": 10.198775625281082,
+        "secondary_nearest_h": 0.9605471491821573,
+        "primary_in_duration": 0,
+        "primary_in_core": 0,
+        "secondary_in_core": 0
+      },
+      "rp": {
+        "n": 55,
+        "first_date_tdb": "2014-09-01 22:20:59.465",
+        "last_date_tdb": "2020-01-12 04:22:49.581",
+        "primary_nearest_h": 10.20086830481251,
+        "secondary_nearest_h": 0.9626583699547524,
+        "primary_in_duration": 0,
+        "primary_in_core": 0,
+        "secondary_in_core": 0
+      }
+    },
+    "g_mad_scaled_mmag": 8.688777299999739
+  }
+}
